@@ -1,3 +1,4 @@
+
 <?php
 require_once "../config/db.php";
 
@@ -59,28 +60,21 @@ try {
     <?php foreach ($reservations as $reservation): ?>
         <tr>
             <td><?= e($reservation["reservation_id"]) ?></td>
-
-            <td>
-                <?= e($reservation["nom"]) ?>
-                <?= e($reservation["prenom"]) ?>
-            </td>
-
-            <td>
-                <?= e($reservation["marque"]) ?>
-                <?= e($reservation["modele"]) ?>
-            </td>
-
+            <td><?= e($reservation["nom"]) ?> <?= e($reservation["prenom"]) ?></td>
+            <td><?= e($reservation["marque"]) ?> <?= e($reservation["modele"]) ?></td>
             <td><?= e($reservation["date_debut"]) ?></td>
             <td><?= e($reservation["date_fin"]) ?></td>
-
             <td><?= e(number_format($reservation["prix_jour_centimes"] / 100, 2)) ?></td>
-
             <td><?= e(number_format($reservation["caution_centimes"] / 100, 2)) ?></td>
-
             <td><?= e($reservation["statut"]) ?></td>
 
             <td>
                 <a href="edit.php?id=<?= e($reservation["reservation_id"]) ?>">Edit</a>
+                |
+                <a href="delete.php?id=<?= e($reservation["reservation_id"]) ?>"
+                   onclick="return confirm('Are you sure you want to delete this reservation?')">
+                    Delete
+                </a>
             </td>
         </tr>
     <?php endforeach; ?>
