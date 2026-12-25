@@ -29,6 +29,7 @@ kari2-php/
 │
 ├── index.php
 ├── README.md
+├── base.sql
 │
 ├── config/
 │   └── db.php
@@ -63,7 +64,7 @@ kari2-php/
     └── delete.php
 ```
 
-The database password is stored separately in the ignored local configuration file `config/db.local.php`.
+The database password is stored separately in the local configuration file `config/db.local.php`, which is excluded from Git using `.gitignore`.
 
 ## 4. Implemented Features
 
@@ -79,16 +80,17 @@ The database password is stored separately in the ignored local configuration fi
 ### 4.2 Clients Management
 
 - Display all clients.
-- Add a new client.
+- Add new clients.
 - Edit client information.
 - Delete clients.
+- Search clients by name, first name, or telephone number.
 - Validate client names and telephone numbers.
 - Prevent deletion when a client has reservations.
 
 ### 4.3 Vehicles Management
 
 - Display all vehicles.
-- Add a vehicle.
+- Add vehicles.
 - Edit vehicle information.
 - Delete vehicles.
 - Validate registration numbers, prices, years, and other fields.
@@ -140,6 +142,8 @@ It contains five main tables:
 | paiements | Stores reservation payments |
 | entretiens | Stores vehicle maintenance records |
 
+The database export is available in `base.sql`.
+
 ## 6. Security and Validation
 
 The following security practices have been implemented:
@@ -148,11 +152,15 @@ The following security practices have been implemented:
 - HTML output escaping using `htmlspecialchars()`.
 - Input validation using `filter_var()`.
 - Telephone and vehicle registration number validation.
-- Protection against excessive reservation payments.
-- Generic database connection error messages.
+- Protection against payments exceeding the remaining reservation amount.
+- Generic database connection error handling.
 - Database password excluded from Git using `.gitignore`.
 
-Further security tests, including SQL injection and XSS tests, are still to be completed.
+### Security Tests Performed
+
+- **SQL Injection:** Tested a malicious search input. It was treated as ordinary search text instead of executing SQL.
+- **XSS:** Tested JavaScript entered as a client name. It was displayed as ordinary text instead of being executed.
+- **Database Connection:** Tested an incorrect database name and confirmed that the connection failed. Restoring the correct database name restored the connection.
 
 ## 7. Running the Project Locally
 
@@ -165,12 +173,13 @@ Further security tests, including SQL injection and XSS tests, are still to be c
 
 ### Steps
 
-1. Place the project inside the XAMPP `htdocs` directory.
-2. Import the project database into MySQL.
-3. Configure the database credentials in `config/db.local.php`.
-4. Ensure the database name is `kari`.
-5. Start Apache.
-6. Open the application in your browser:
+1. Clone or download the project repository.
+2. Place the project inside the XAMPP `htdocs` directory.
+3. Import `base.sql` into MySQL.
+4. Configure the database credentials in `config/db.local.php`.
+5. Ensure the database name is `kari`.
+6. Start Apache.
+7. Open the application in your browser:
 
 ```text
 http://localhost/kari2-php/
@@ -182,24 +191,25 @@ http://localhost/kari2-php/
 
 The following functionality has been tested manually:
 
-- Client creation, editing, listing, and deletion.
+- Client creation, editing, listing, searching, and deletion.
 - Vehicle creation, editing, listing, and deletion.
 - Reservation creation, editing, listing, and deletion.
 - Payment creation and listing.
-- Rejection of payments exceeding the remaining balance.
+- Rejection of payments exceeding the remaining amount.
 - Payment deletion.
 - Maintenance creation, editing, listing, and deletion.
 - Database connection using PDO.
+- SQL injection protection.
+- XSS protection.
+- Database connection error handling.
 
 ## 9. Remaining Tasks
 
-- Implement client search.
-- Complete SQL injection and XSS security tests.
-- Complete remaining security requirements.
-- Implement payment editing if required.
-- Export the database as `base.sql`.
-- Complete documentation with screenshots and project difficulties.
-- Perform a final application test.
+- Implement payment editing if required by the assignment.
+- Add application screenshots to the documentation.
+- Document project difficulties and technical choices.
+- Perform a final complete application test.
+- Prepare the project demonstration.
 
 ## 10. GitHub Repository
 
@@ -207,4 +217,4 @@ GitHub: https://github.com/walidmarzak007/kraya-2-php.git
 
 ---
 
-**Project status:** Main CRUD modules implemented. Remaining security, testing, database export, and documentation tasks are in progress.
+**Project status:** Main management modules implemented, client search completed, security tests performed, and database exported. Final documentation and verification remain.
